@@ -98,7 +98,7 @@ class SampleUsersSeeder extends Seeder
             ]);
         }
 
-        // Assign wali kelas to a class
+        // Assign wali kelas to   class
         $waliKelas = User::where('username', 'wali_kelas_x_ipa1')->first();
         $classXIPA1 = ClassModel::whereHas('grade', function($q) {
             $q->where('name', 'X');

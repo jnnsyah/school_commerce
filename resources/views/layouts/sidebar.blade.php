@@ -55,7 +55,7 @@
                 <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold pl-3 mb-2">Produk</h3>
                 
                 @can('product.view')
-                <x-sidebar-link href="#" :active="request()->routeIs('products.*')">
+                <x-sidebar-link :href="route('products.products.index')" :active="request()->routeIs('products.products.index')">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2M4 13h2m8-8V4a1 1 0 00-1-1h-2a1 1 0 00-1 1v1M9 7h6"/>
                     </svg>
@@ -63,8 +63,17 @@
                 </x-sidebar-link>
                 @endcan
 
+                @can('category.view')
+                <x-sidebar-link :href="route('products.categories.index')" :active="request()->routeIs('products.categories.*')">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                    </svg>
+                    <span>Kategori Produk</span>
+                </x-sidebar-link>
+                @endcan
+
                 @can('product.create')
-                <x-sidebar-link href="#" :active="false">
+                <x-sidebar-link :href="route('products.products.create')" :active="request()->routeIs('products.products.create')">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
                     </svg>
@@ -73,7 +82,7 @@
                 @endcan
 
                 @can('product.approve')
-                <x-sidebar-link href="#" :active="false">
+                <x-sidebar-link :href="route('products.products.approval-queue')" :active="request()->routeIs('products.products.approval-queue')">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
